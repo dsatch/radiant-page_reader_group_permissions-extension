@@ -17,7 +17,8 @@ module RadiantPageReaderGroupPermissions
     # Where the extension reaches into Radiant's and the reader's classes:
     # - ::Page gains its owning group (OwnedPage);
     # - Radiant's page, page part and page field controllers check it
-    #   (PageLimits, PartLimits);
+    #   (PageLimits, PartLimits), and the assets extension's its tab
+    #   (AssetLimits);
     # - the page form, page tree and the reader's edit page show it.
     initializer "radiant_page_reader_group_permissions.routes" do |app|
       app.routes.prepend do
@@ -32,7 +33,14 @@ module RadiantPageReaderGroupPermissions
       [::Admin::PagePartsController, ::Admin::PageFieldsController].each do |controller|
         controller.include(PartLimits) unless controller < PartLimits
       end
+      Engine.limit_assets if defined?(::RadiantClipped::Engine)
       Engine.add_admin_regions
+    end
+
+    # The Assets tab, when the assets extension is installed (AssetLimits).
+    def self.limit_assets
+      controller = ::RadiantClipped::Admin::AssetsController
+      controller.include(AssetLimits) unless controller < AssetLimits
     end
 
     VIEWS = "radiant_page_reader_group_permissions/admin".freeze

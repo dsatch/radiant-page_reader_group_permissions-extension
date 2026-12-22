@@ -8,6 +8,8 @@ gemspec
 gem "radiant", github: "dsatch/radiant", branch: "integration"
 gem "radiant_layouts", github: "dsatch/radiant-share-layouts-extension", branch: "rails8"
 gem "radiant_reader", github: "dsatch/radiant-reader-extension", branch: "rails8"
+# The assets extension, whose tab is limited when it's installed.
+gem "radiant_clipped", github: "dsatch/radiant-clipped-extension", branch: "rails8"
 gem "sqlite3", ">= 2.1"
 
 gem "minitest", "~> 5.25"

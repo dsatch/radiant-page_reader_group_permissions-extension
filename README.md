@@ -11,6 +11,8 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_page_re
 - **"Has backend login?"** on a reader's edit page, with a link that makes a Radiant user for them. Their login is their email address.
 - **The limit itself**, on adding, editing, moving and deleting pages. A page with no group, and none on any page above it, can be changed only by administrators and designers.
 
+- **The Assets tab**, with the [assets extension](https://github.com/dsatch/radiant-clipped-extension), is hidden from limited users and closed to them. On a page they can edit, they can still upload, attach, insert and detach assets.
+
 It limits changes, not viewing: a limited user still sees the whole page tree. It doesn't open any administrator-only page, such as Readers.
 
 ## Installing

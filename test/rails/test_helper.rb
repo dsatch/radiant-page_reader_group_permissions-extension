@@ -16,11 +16,15 @@ ActiveRecord::Schema.verbose = false
 ActiveRecord::Migration.verbose = false
 load File.join(radiant, "db/schema.rb")
 schema_migrations = ActiveRecord::SchemaMigration.new(ActiveRecord::Base.connection_pool)
-[RadiantReader::Engine, RadiantPageReaderGroupPermissions::Engine].each do |engine|
+[RadiantReader::Engine, RadiantClipped::Engine, RadiantPageReaderGroupPermissions::Engine].each do |engine|
   migrations = ActiveRecord::MigrationContext.new(engine.root.join("db/migrate").to_s)
   migrations.migrations.each { schema_migrations.delete_version(_1.version.to_s) }
   migrations.migrate
 end
 Page.reset_column_information
+
+# Uploaded files go in the temporary folder too, not in the radiant gem's.
+ActiveStorage::Blob.services = ActiveStorage::Service::Registry.new({ test: { service: "Disk", root: "#{database_dir}/storage" } })
+ActiveStorage::Blob.service = ActiveStorage::Blob.services.fetch(:test)
 
 require "rails/test_help"

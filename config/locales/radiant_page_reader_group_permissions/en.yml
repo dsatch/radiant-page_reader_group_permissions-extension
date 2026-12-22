@@ -14,3 +14,4 @@ en:
     create: "create"
     created_user: "Created user %{login}"
     has_login: "This reader already has a backend login: %{login}"
+    assets_denied: "You can add and remove assets on the pages you edit, but not open the Assets tab."
