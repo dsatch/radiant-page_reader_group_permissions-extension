@@ -1,0 +1,8 @@
+<%# For limited users, who can't use Radius tags: why the page wasn't saved,
+    and no list of tags to choose from. %>
+<% unless current_user.admin? || current_user.designer? %>
+  <% f.object.errors[:radius_tags].each do |message| %>
+    <p class="error radius_tags_error"><%= message %></p>
+  <% end %>
+  <style>[id^="tag_reference_link_"] { display: none; }</style>
+<% end %>

@@ -15,3 +15,4 @@ en:
     created_user: "Created user %{login}"
     has_login: "This reader already has a backend login: %{login}"
     assets_denied: "You can add and remove assets on the pages you edit, but not open the Assets tab."
+    radius_tags_denied: "The \"%{part}\" part wasn't saved: only administrators and designers can add, change or remove Radius tags (such as <r:title />). You can change the text around them."

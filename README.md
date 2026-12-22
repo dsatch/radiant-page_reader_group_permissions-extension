@@ -13,6 +13,8 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_page_re
 
 - **The Assets tab**, with the [assets extension](https://github.com/dsatch/radiant-clipped-extension), is hidden from limited users and closed to them. On a page they can edit, they can still upload, attach, insert and detach assets.
 
+- **No Radius tags** for limited users: they can't add, change or remove one in a page part, or preview one. The tags their pages need come from the layout or a page above, such as with `<r:content part="sidebar" inherit="true" />` in the layout. Tags that an administrator or designer has put in a part stay as they are, and the text around them can be changed. Assets they insert are HTML.
+
 It limits changes, not viewing: a limited user still sees the whole page tree. It doesn't open any administrator-only page, such as Readers.
 
 ## Installing

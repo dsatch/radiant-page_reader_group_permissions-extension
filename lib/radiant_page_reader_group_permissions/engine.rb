@@ -15,7 +15,8 @@ module RadiantPageReaderGroupPermissions
     url            "https://github.com/dsatch/radiant-page_reader_group_permissions-extension"
 
     # Where the extension reaches into Radiant's and the reader's classes:
-    # - ::Page gains its owning group (OwnedPage);
+    # - ::Page gains its owning group (OwnedPage), and keeps its Radius tags
+    #   as they are for limited users (FixedRadiusTags);
     # - Radiant's page, page part and page field controllers check it
     #   (PageLimits, PartLimits), and the assets extension's its tab
     #   (AssetLimits);
@@ -29,6 +30,7 @@ module RadiantPageReaderGroupPermissions
 
     config.to_prepare do
       ::Page.include(OwnedPage) unless ::Page < OwnedPage
+      ::Page.include(FixedRadiusTags) unless ::Page < FixedRadiusTags
       ::Admin::PagesController.include(PageLimits) unless ::Admin::PagesController < PageLimits
       [::Admin::PagePartsController, ::Admin::PageFieldsController].each do |controller|
         controller.include(PartLimits) unless controller < PartLimits
@@ -41,10 +43,13 @@ module RadiantPageReaderGroupPermissions
     def self.limit_assets
       controller = ::RadiantClipped::Admin::AssetsController
       controller.include(AssetLimits) unless controller < AssetLimits
+      helper = ::RadiantClipped::AssetsHelper
+      helper.prepend(AssetsWithoutTags) unless helper < AssetsWithoutTags
     end
 
     VIEWS = "radiant_page_reader_group_permissions/admin".freeze
     ADMIN_REGIONS = [
+      [:page, :edit, :form_top, "#{VIEWS}/pages/radius_tags", {}],
       [:page, :edit, :form, "#{VIEWS}/pages/owning_group", {}],
       [:page, :index, :sitemap_head, "#{VIEWS}/pages/group_column_header", { before: "actions_column_header" }],
       [:page, :index, :node, "#{VIEWS}/pages/group_column", { before: "actions_column" }],

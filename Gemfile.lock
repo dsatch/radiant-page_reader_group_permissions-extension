@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/dsatch/radiant-clipped-extension.git
-  revision: e12f050ebaddce87b90e614617d038eac4cba9de
+  revision: 9ff599c5834d2eba31ee4423f304b2963e340dbb
   branch: rails8
   specs:
     radiant_clipped (2.0.0)

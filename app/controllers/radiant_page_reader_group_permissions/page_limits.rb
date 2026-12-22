@@ -12,6 +12,8 @@ module RadiantPageReaderGroupPermissions
     included do
       before_action :keep_owning_group
       before_action :require_page_group, only: %i[new create edit update remove destroy move position]
+      before_action :fix_radius_tags, only: %i[create update]
+      prepend PreviewLimits
     end
 
     private
@@ -39,6 +41,11 @@ module RadiantPageReaderGroupPermissions
       parents = [params[:parent_id].presence]
       parents << page_attributes[:parent_id].to_s if page_attributes&.key?(:parent_id)
       [page, *parents.compact.reject { _1.to_s == page.parent_id.to_s }.map { page_at(_1) }]
+    end
+
+    # Limited users can't add or change Radius tags (FixedRadiusTags).
+    def fix_radius_tags
+      model.fix_radius_tags! if limited_user?
     end
 
     def page_at(id) = ::Page.find_by(id:)
