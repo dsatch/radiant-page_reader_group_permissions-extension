@@ -1,8 +1,4 @@
+/.bundle/
+/vendor/bundle/
+/pkg/
 .DS_Store
-log/*.log
-/tmp/**/*
-/config/database.yml
-db/*.sqlite3
-*.svn
-*.gem
-.idea

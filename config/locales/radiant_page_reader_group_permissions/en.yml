@@ -1,0 +1,16 @@
+en:
+  radiant_page_reader_group_permissions:
+    denied: "You must have group privileges to perform this action."
+    owning_group: "Owning Group:"
+    group: "Group"
+    backend_login: "Has backend login?"
+    "yes": "Yes"
+    admin: "admin"
+    designer: "designer"
+    groups:
+      one: "1 group"
+      other: "%{count} groups"
+    save_first: "You need to save this reader before you can build a backend login for it."
+    create: "create"
+    created_user: "Created user %{login}"
+    has_login: "This reader already has a backend login: %{login}"

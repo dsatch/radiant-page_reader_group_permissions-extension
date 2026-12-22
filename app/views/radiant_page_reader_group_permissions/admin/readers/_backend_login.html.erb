@@ -1,0 +1,17 @@
+<% t_ = ->(key, **options) { t("radiant_page_reader_group_permissions.#{key}", **options) } %>
+<div id="backend_login">
+  <h4><%= t_["backend_login"] %></h4>
+  <p>
+    <% if (user = @reader.user) %>
+      <% parts = [(t_["admin"] if user.admin?), (t_["designer"] if user.designer?),
+                  (t_["groups", count: @reader.groups.size] if @reader.groups.any?)].compact %>
+      <%= t_["yes"] %>
+      <%= "(#{parts.join(' | ')})" if parts.any? %>
+    <% elsif @reader.new_record? %>
+      <%= t_["save_first"] %>
+    <% else %>
+      <%# A link that posts (Turbo), as it sits inside the reader's form. %>
+      <%= link_to t_["create"], build_admin_reader_user_path(@reader), data: { turbo_method: :post } %>
+    <% end %>
+  </p>
+</div>

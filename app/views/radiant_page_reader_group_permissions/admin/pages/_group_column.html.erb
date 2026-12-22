@@ -1,0 +1,9 @@
+<% page ||= @current_node %>
+<%# The page's own group: grey unless you're in it, as before. %>
+<td class="status">
+  <% if page.owning_group && current_reader&.has_group?(page.owning_group) %>
+    <%= page.owning_group_name %>
+  <% else %>
+    <span style="color: #ccc"><%= page.owning_group_name %></span>
+  <% end %>
+</td>

@@ -1,0 +1,8 @@
+<%# The reader group whose members may edit the page, for administrators. %>
+<% if current_user.admin? %>
+  <p id="group-id">
+    <%= label_tag "page_group_id", t("radiant_page_reader_group_permissions.owning_group") %>
+    <%= select_tag "page[group_id]", options_for_select(RadiantReader::Group.reorder(:name).pluck(:name, :id).unshift(["-", ""]), @page.group_id),
+                   id: "page_group_id" %>
+  </p>
+<% end %>
