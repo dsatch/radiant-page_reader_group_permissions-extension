@@ -19,7 +19,7 @@ module RadiantPageReaderGroupPermissions
     #   as they are for limited users (FixedRadiusTags);
     # - Radiant's page, page part and page field controllers check it
     #   (PageLimits, PartLimits), and the assets extension's its tab
-    #   (AssetLimits);
+    #   (AssetLimits) and Page Copy its screen (CopyLimits);
     # - the page form, page tree and the reader's edit page show it.
     initializer "radiant_page_reader_group_permissions.routes" do |app|
       app.routes.prepend do
@@ -36,6 +36,7 @@ module RadiantPageReaderGroupPermissions
         controller.include(PartLimits) unless controller < PartLimits
       end
       Engine.limit_assets if defined?(::RadiantClipped::Engine)
+      Engine.limit_copies if defined?(::RadiantPageCopy::Engine)
       Engine.add_admin_regions
     end
 
@@ -45,6 +46,11 @@ module RadiantPageReaderGroupPermissions
       controller.include(AssetLimits) unless controller < AssetLimits
       helper = ::RadiantClipped::AssetsHelper
       helper.prepend(AssetsWithoutTags) unless helper < AssetsWithoutTags
+    end
+
+    def self.limit_copies
+      controller = ::RadiantPageCopy::Admin::CopiesController
+      controller.prepend(CopyLimits) unless controller < CopyLimits
     end
 
     VIEWS = "radiant_page_reader_group_permissions/admin".freeze

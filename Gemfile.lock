@@ -8,6 +8,14 @@ GIT
       ruby-vips (~> 2.1)
 
 GIT
+  remote: https://github.com/dsatch/radiant-page-copy-extension.git
+  revision: 903db9cd764cdbc1973f1b132ceba88a232b874b
+  branch: rails8
+  specs:
+    radiant_page_copy (1.0.0.pre)
+      radiant
+
+GIT
   remote: https://github.com/dsatch/radiant-reader-extension.git
   revision: 2c4adc7474fb73db13cf97b78a56a0a283499ae8
   branch: rails8
@@ -352,6 +360,7 @@ DEPENDENCIES
   radiant!
   radiant_clipped!
   radiant_layouts!
+  radiant_page_copy!
   radiant_page_reader_group_permissions!
   radiant_reader!
   rake
@@ -446,6 +455,7 @@ CHECKSUMS
   radiant (1.1.4)
   radiant_clipped (2.0.0)
   radiant_layouts (2.0.0.pre)
+  radiant_page_copy (1.0.0.pre)
   radiant_page_reader_group_permissions (2.0.0.pre)
   radiant_reader (4.0.0.alpha)
   radius (0.8.0) sha256=b49e4a914ed2f8ad1a885b61bce2a523c9fe562bf10852c5cb9e8a30979def04

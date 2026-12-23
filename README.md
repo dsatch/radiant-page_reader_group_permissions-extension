@@ -12,6 +12,7 @@ This is the `rails8` branch, for Radiant on Rails 8. The gem is `radiant_page_re
 - **The limit itself**, on adding, editing, moving and deleting pages. A page with no group, and none on any page above it, can be changed only by administrators and designers.
 
 - **The Assets tab**, with the [assets extension](https://github.com/dsatch/radiant-clipped-extension), is hidden from limited users and closed to them. On a page they can edit, they can still upload, attach, insert and detach assets.
+- **Copying pages**, with the [page copy extension](https://github.com/dsatch/radiant-page-copy-extension): a limited user can copy the pages they can edit, to under pages they can edit. The copies keep any Radius tags already in them.
 
 - **No Radius tags** for limited users: they can't add, change or remove one in a page part, or preview one. The tags their pages need come from the layout or a page above, such as with `<r:content part="sidebar" inherit="true" />` in the layout. Tags that an administrator or designer has put in a part stay as they are, and the text around them can be changed. Assets they insert are HTML.
 
