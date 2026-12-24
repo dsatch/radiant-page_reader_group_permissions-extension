@@ -46,3 +46,7 @@ As before, deleting a page deletes the pages below it, whichever groups they bel
 ## Tests
 
     bundle exec rake
+
+## Acknowledgements
+
+Matt Freels wrote the original, page group permissions. Nikos Dimitrakopoulos, Jim Gay, Andrew vonderLuft, Craig Ambrose, Benny Degezelle, Tim Gossett and Matthew Bass worked on it after that. Rails 8 version by Dean Satchell.
