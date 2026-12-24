@@ -178,6 +178,34 @@ class PageLimitsTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "another group's page fields can't be changed or taken through the user's own page" do
+    theirs = @other.fields.create!(name: "secretary_reader_id", content: "1")
+    sign_in @ed
+    [{ id: theirs.id, content: "2" }, { id: theirs.id, page_id: @branch.id, content: "2" }, { id: theirs.id, _destroy: "1" }].each do |field|
+      [{ params: { page: { fields_attributes: { "0" => field } } } },
+       { params: { page: { fields_attributes: [field] } }, as: :json }].each do |request|
+        patch "/admin/pages/#{@branch.id}", **request
+        assert_equal [@other.id, "1"], theirs.reload.then { [_1.page_id, _1.content] }, field.inspect
+      end
+    end
+    patch "/admin/pages/#{@branch.id}", params: { page: { title: "Northland", field_ids: [theirs.id] } }
+    patch "/admin/pages/#{@other.id}", params: { page: { fields_attributes: { "0" => { id: theirs.id, content: "2" } } } }
+    assert_equal [@other.id, "1"], theirs.reload.then { [_1.page_id, _1.content] }
+  end
+
+  test "Radiant's r:field shows a field and can't change one, and a limited user can't use it" do
+    theirs = @other.fields.create!(name: "secretary_reader_id", content: "1")
+    tag = %(<r:find path="/southland"><r:field name="secretary_reader_id" content="2">2</r:field></r:find>)
+    part = @branch.parts.first
+    sign_in @ed
+    patch "/admin/pages/#{@branch.id}", params: { page: { parts_attributes: { "0" => { id: part.id, content: tag } } } }
+    assert_equal "Northland text", part.reload.content
+    part.update!(content: tag)
+    get "/northland"
+    assert_equal "1", response.body.strip
+    assert_equal "1", theirs.reload.content
+  end
+
   test "an administrator and a designer can edit every page" do
     [@admin, @designer].each do |user|
       sign_in user
