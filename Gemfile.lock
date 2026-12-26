@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/dsatch/radiant-clipped-extension.git
-  revision: 9ff599c5834d2eba31ee4423f304b2963e340dbb
+  revision: 0fe15eb00a28e4f6b0cbb2e63189013699f12f05
   branch: rails8
   specs:
     radiant_clipped (2.0.0)
@@ -9,7 +9,7 @@ GIT
 
 GIT
   remote: https://github.com/dsatch/radiant-page-copy-extension.git
-  revision: 903db9cd764cdbc1973f1b132ceba88a232b874b
+  revision: 7cc1dce197e254b095b8ed7f2b81d639e8eefff3
   branch: rails8
   specs:
     radiant_page_copy (1.0.0.pre)
@@ -17,7 +17,7 @@ GIT
 
 GIT
   remote: https://github.com/dsatch/radiant-reader-extension.git
-  revision: 2c4adc7474fb73db13cf97b78a56a0a283499ae8
+  revision: ae2e2b0cd285a80411ceead9c9059558d6dded8b
   branch: rails8
   specs:
     radiant_reader (4.0.0.alpha)
